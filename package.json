@@ -1,0 +1,40 @@
+{
+  "name": "outofscope",
+  "version": "0.1.0",
+  "description": "Compares a diff with the task it was meant for and shows what doesn't belong, what looks risky, and which claims in the description nothing backs up.",
+  "type": "module",
+  "bin": {
+    "outofscope": "./dist/cli.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "prepare": "npm run build",
+    "start": "node dist/cli.js",
+    "test": "npm run build && node --test dist/__tests__/*.test.js"
+  },
+  "keywords": [
+    "ai",
+    "ai-agents",
+    "code-review",
+    "pull-requests",
+    "scope",
+    "diff",
+    "cli",
+    "developer-tools"
+  ],
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.17.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.5.0",
+    "typescript": "^7.0.2"
+  }
+}
