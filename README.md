@@ -35,13 +35,13 @@ Reading all of it carefully is slow, so people skim. A [2026 study of agent pull
 
 ## Install
 
-You need Node 18 or newer.
+You need Node 18 or newer. You can run it without installing anything:
 
 ```bash
-npm install -g github:rohancoding5/outofscope
+npx github:rohancoding5/outofscope --task "Let people sort the item list by date"
 ```
 
-Or from a clone:
+To get the `outofscope` command everywhere, clone it and link it:
 
 ```bash
 git clone https://github.com/rohancoding5/outofscope.git
@@ -109,8 +109,10 @@ outofscope --task task.md --semantic
 Any OpenAI-compatible API works too, including a local one. If it needs a key, put it in `OUTOFSCOPE_API_KEY`.
 
 ```bash
-outofscope --task task.md --semantic --base-url http://localhost:11434/v1 --model llama3.2
+outofscope --task task.md --semantic --base-url http://localhost:11434/v1 --model <name>
 ```
+
+Use a strong model for this. When I tried a 3B model on my laptop, it cleared a CI change that hid failing tests. The risk warning still showed, but its scope verdicts weren't worth much.
 
 ## In GitHub Actions
 
@@ -133,8 +135,7 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: 24
-      - run: npm install -g github:rohancoding5/outofscope
-      - run: outofscope "origin/$BASE...HEAD" --task "$PR" --description "$PR" --markdown >> "$GITHUB_STEP_SUMMARY"
+      - run: npx -y github:rohancoding5/outofscope "origin/$BASE...HEAD" --task "$PR" --description "$PR" --markdown >> "$GITHUB_STEP_SUMMARY"
         env:
           BASE: ${{ github.base_ref }}
           PR: ${{ github.event.pull_request.html_url }}
